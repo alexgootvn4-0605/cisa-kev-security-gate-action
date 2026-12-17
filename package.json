@@ -1,0 +1,25 @@
+{
+  "name": "cisa-kev-security-gate-action",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Action to gate CI/CD builds against the live CISA Known Exploited Vulnerabilities (KEV) catalog.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --test test/run.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "github-action",
+    "cisa-kev",
+    "cve",
+    "sbom",
+    "cyclonedx",
+    "spdx",
+    "devsecops",
+    "security-gate"
+  ],
+  "author": "DevIntel Studio <alexgootvn4@gmail.com>",
+  "license": "MIT"
+}

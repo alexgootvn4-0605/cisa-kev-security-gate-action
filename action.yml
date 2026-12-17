@@ -1,0 +1,62 @@
+name: 'CISA KEV Security Gate'
+description: 'Zero-dependency CI/CD security gate checking CVEs, SBOMs (CycloneDX/SPDX), and lockfiles/reports against the live CISA KEV catalog.'
+author: 'DevIntel Studio <alexgootvn4@gmail.com>'
+branding:
+  icon: 'shield'
+  color: 'red'
+
+inputs:
+  cves:
+    description: 'Comma, space, or newline-separated CVE IDs to evaluate (e.g. CVE-2024-3094,CVE-2021-44228).'
+    required: false
+    default: ''
+  sbom-path:
+    description: 'Path (or comma-separated paths) to CycloneDX or SPDX JSON SBOM file(s).'
+    required: false
+    default: ''
+  lockfile-path:
+    description: 'Path (or comma-separated paths) to lockfiles, JSON manifests, SARIF, or scanner output files.'
+    required: false
+    default: ''
+  ignore-cves:
+    description: 'Comma, space, or newline-separated CVE IDs to suppress from gate evaluation.'
+    required: false
+    default: ''
+  fail-on-kev:
+    description: 'Fail the workflow (exit code 1) when matched KEV count exceeds max-kev-count.'
+    required: false
+    default: 'true'
+  max-kev-count:
+    description: 'Maximum allowed matched CISA KEV vulnerabilities before failing when fail-on-kev is true.'
+    required: false
+    default: '0'
+  ransomware-only:
+    description: 'If true, only count and gate on KEV entries flagged as Known ransomware campaign use.'
+    required: false
+    default: 'false'
+  feed-url:
+    description: 'CISA KEV JSON feed URL (defaults to official CISA feed with cisagov/kev-data GitHub mirror fallback).'
+    required: false
+    default: 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'
+  summary:
+    description: 'Write a Markdown vulnerability report table to $GITHUB_STEP_SUMMARY.'
+    required: false
+    default: 'true'
+
+outputs:
+  matched-count:
+    description: 'Number of matched CISA KEV vulnerabilities.'
+  matched-cves:
+    description: 'Comma-separated list of matched CISA KEV CVE IDs.'
+  ransomware-count:
+    description: 'Number of matched KEV vulnerabilities flagged for known ransomware campaign use.'
+  catalog-version:
+    description: 'CISA KEV catalogVersion string.'
+  catalog-count:
+    description: 'Total vulnerabilities present in the fetched CISA KEV catalog.'
+  passed:
+    description: 'Whether the security gate passed (true or false).'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'
