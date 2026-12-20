@@ -84,6 +84,7 @@ node --test
 ## Ecosystem & Security Intelligence Resources
 
 - **Security Datasets, CI/CD Packs & Starter Kits:** [DevIntel Store on Payhip](https://payhip.com/DevIntelStore) · [GootVenture on Gumroad](https://gootventure.gumroad.com)
+- **Hosted REST API (Free Basic Tier, RapidAPI):** [CISA KEV Vulnerability Catalog API](https://rapidapi.com/NguyenHuy-4D7dNhNGk/api/cisa-kev-vulnerability-catalog-api) — query live KEV CVEs over HTTPS from any language or CI runner
 - **Automated CISA KEV & Threat APIs (MCP-ready):** [DevIntel Apify Actors](https://apify.com/thoughtful_jujube_nf1) (`cisa-kev-cve-intelligence` & 20+ proxy-free scrapers)
 - **Custom DevSecOps / Threat Intel Automation:** `alexgootvn4@gmail.com`
 
